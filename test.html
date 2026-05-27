@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Eye Button</title>
+  <style>
+    .password-container {
+      position: relative;
+      display: inline-block;
+    }
+    .password-input {
+      padding-right: 40px;
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+    }
+    .eye-button {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+    .eye-icon {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="password-container">
+    <input
+      type="password"
+      id="password"
+      class="password-input"
+      placeholder="Enter your password"
+    />
+    <button type="button" class="eye-button" onclick="togglePassword()">
+      <span id="eye-icon" class="eye-icon">👁️</span>
+    </button>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const passwordInput = document.getElementById('password');
+      const eyeIcon = document.getElementById('eye-icon');
+
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        eyeIcon.textContent = '🙈'; // Change icon to indicate visibility
+      } else {
+        passwordInput.type = 'password';
+        eyeIcon.textContent = '👁️'; // Change icon to indicate hidden password
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+<input type="password" name="password" placeholder="Password" required>
+
+
+
+
+.login-container input[type="password"] {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #fff;
+    border-radius: 5px;
+}

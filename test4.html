@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product List</title>
+    <style>
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: #fff;
+            text-align: center;
+        }
+        .product-card img {
+            max-width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .product-card button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+        }
+
+   
+    </style>
+</head>
+<body>
+
+
+    <h1>Product List</h1>
+    <div class="product-list" id="product-list"></div>
+
+    <script>
+        // Sample product data
+        const products = [
+            { id: 1, name: "Phone A", price: "$699", image: "phone-a.jpg", description: "A high-quality smartphone with 128GB storage." },
+            { id: 2, name: "Phone B", price: "$799", image: "phone-b.jpg", description: "A premium smartphone with an amazing camera." },
+            { id: 3, name: "Phone C", price: "$599", image: "phone-c.jpg", description: "An affordable smartphone with great performance." }
+        ];
+
+        // Function to display product cards
+        function displayProducts() {
+            const productList = document.getElementById('product-list');
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}">
+                    <h3>${product.name}</h3>
+                    <p>${product.price}</p>
+                    <button onclick="viewDetails(${product.id})">View Details</button>
+                `;
+                productList.appendChild(productCard);
+            });
+        }
+
+        // Function to open product details page with ID in URL
+        function viewDetails(productId) {
+            window.location.href = `details.html?id=${productId}`;
+        }
+
+        // Display the products on page load
+        displayProducts();
+    </script>
+
+</body>
+</html>
